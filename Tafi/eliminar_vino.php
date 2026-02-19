@@ -2,6 +2,9 @@
 
 $conexion = mysqli_connect("localhost","root","root","vinostafi") or die("Error en la conexion a la base de datos");
 
+//Recibo el ID que me manda JS para eliminar el vino que se corresponde con ese ID
+$id = $_GET["id"];
+
 if ($conexion == true){
     $sql = "SELECT * FROM vino";
 
@@ -28,6 +31,14 @@ echo "<tr><td><b>Nombre</b></td><td><b>Denominacion</b></td><td><b>Bodega</b></t
 
 if(isset($_POST['eliminar'])){
     $delete_vino_sentence = 'DELETE FROM vino WHERE nombre="' . $_POST["vino"] . '"';
+
+    //Respondemo a JS usando json_encode para que sepa si se ha eliminado o no el vino
+    //Esto es lo que el "fetch" de JS va a leer
+    if ($delete_vino_sentence){
+        echo json_encode(["status" => "ok"]);
+    }else{
+        echo json_encode(["status" => "error"]);
+    }
 
     if(mysqli_query($conexion, $delete_vino_sentence)){
      echo "<table border='1'>";
