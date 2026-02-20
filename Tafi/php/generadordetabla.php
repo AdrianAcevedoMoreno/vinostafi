@@ -1,3 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <link rel="stylesheet" href="../css/index.css">
+</body>
+</html>
 <?php
 //Aqui es donde se genera la tabla para todas las páginas donde yo quiera incorporarlas
 
@@ -10,9 +21,8 @@ if(!$conexion) {
 
     $result = mysqli_query($conexion, $sql);
 
-    echo "<h1>Listado de vinos</h1>";
     echo "<table border='1'>";
-    echo "<b><tr><td><b>ID</b></td><td><b>Nombre</b></td><td><b>Denominacion</b></td><td><b>Bodega</b></td><td><b>Tipo de Uva</b></td><td><b>Cantidad</b></td></tr></b>";
+    echo "<tr><td>ID</td><td>Nombre</td><td>Denominacion</td><td><b>Bodega </td><td> Tipo de Uva </td><td> Cantidad</td></tr>";
     while($row = mysqli_fetch_assoc($result)){
         echo "<tr>";
         echo "<td>" . $row['id'] . "</td>";
@@ -20,11 +30,21 @@ if(!$conexion) {
         echo "<td>" . $row['denominacion'] . "</td>";
         echo "<td>" . $row['bodega'] . "</td>";
         echo "<td>" . $row['variedad_uva'] . "</td>";
-        echo "<td>" . $row['cantidad'] . "</td>";
+        if ($row["cantidad"] <5){
+            echo "<td style='background-color: red;'>" . $row['cantidad'] . "</td>";
+        }else if ($row["cantidad"] == 5){
+            echo "<td style='background-color: orange;'>" . $row['cantidad'] . "</td>";
+        }else{
+            echo "<td>" . $row['cantidad'] . "</td>";
+        }
         echo "</tr>";
+
     }
     echo "</table>";
+
 }
+
+
 
 
 ?>

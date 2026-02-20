@@ -1,0 +1,67 @@
+table{
+    width: 100%;
+    border-collapse: collapse; /* Une los bordes en uno solo */
+    margin: 25px 0;
+    font-size: 18px;
+    font-family: sans-serif;
+    min-width: 400px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15); /* Sombra suave */
+}
+
+/* Estilo del encabezado */
+thead tr {
+    background-color: #009879; /* Un verde "pro", cámbialo a tu gusto */
+    color: #ffffff;
+    text-align: left;
+    font-weight: bold;
+}
+
+/* Relleno (padding) de las celdas */
+th, td {
+    padding: 12px 15px;
+}
+
+/* Filas de colores alternos (Zebra striping) */
+tbody tr:nth-of-type(even) {
+    background-color: #f3f3f3;
+}
+
+/* Línea sutil al final de cada fila */
+tbody tr {
+    background-color: #ffffff;
+    border-bottom: 1px solid #dddddd;
+}
+
+/* Efecto hover: Resalta la fila al pasar el ratón */
+tbody tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+/* Bordes redondeados (opcional) */
+table {
+    border-radius: 5px 5px 0 0;
+    overflow: hidden;
+}
+
+h1{
+    font: 4em sans-serif;
+    text-align: center;
+    color: #333333;
+    margin-top: 20px;
+}
+
+table tr:first-child td {
+    background-color: #333;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+}
+/* "En cada fila que NO sea la primera, selecciona el sexto dato" */
+table tr:not(:first-child) td:nth-child(6) {
+    text-align: center;
+}
+
+table tr:not(:first-child) td:nth-child(1) {
+    text-align: center;
+}
